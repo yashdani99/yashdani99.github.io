@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="A little birthday surprise, made just for you.">
+  <title>Happy Birthday!</title>
+  <script>
+    document.documentElement.dataset.birthdayEnabled = new URLSearchParams(window.location.search).get('test') === '1' ? 'true' : 'false';
+  </script>
+  <style>
+    #birthday-app { display: none; }
+    html[data-birthday-enabled="true"] #birthday-app { display: block; }
+    html[data-birthday-enabled="true"] #birthday-gate { display: none; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css?v=map-results-2">
+</head>
+<body>
+  <section class="birthday-test-gate" id="birthday-gate" aria-labelledby="gate-heading">
+    <div class="birthday-test-card">
+      <p class="eyebrow">A little surprise</p>
+      <h1 id="gate-heading">Not quite time yet</h1>
+      <p>This birthday page is currently in test mode.</p>
+    </div>
+  </section>
+  <div id="birthday-app">
+  <header class="clue-tracker" aria-label="Clue tracker">
+    <span class="tracker-label">Your clues</span>
+    <div class="clue-slots" aria-live="polite">
+      <span class="clue-slot" data-clue="0">?</span>
+      <span class="clue-slot" data-clue="1">?</span>
+      <span class="clue-slot" data-clue="2">?</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="greeting">
+      <div class="hero-content">
+        <p class="eyebrow">A little something just for you</p>
+        <h1 id="greeting">Happy Birthday<span class="sparkle" aria-hidden="true">✳</span></h1>
+        <p class="intro">Today is all about celebrating you.<br>There’s a little surprise waiting below.</p>
+        <a class="scroll-link" href="#make-a-wish"><span aria-hidden="true">↓</span> Scroll to make a wish</a>
+      </div>
+      <div class="hero-doodle doodle-left" aria-hidden="true">✿</div>
+      <div class="hero-doodle doodle-right" aria-hidden="true">✧</div>
+      <div class="hero-note" aria-hidden="true">made with love</div>
+    </section>
+
+    <section class="cake-section" id="make-a-wish" aria-labelledby="wish-heading">
+      <div class="section-copy">
+        <p class="eyebrow">Make a wish</p>
+        <h2 id="wish-heading">One little wish,<br>coming right up.</h2>
+        <p class="cake-hint">Take a breath, make your wish, and blow out the candles.</p>
+      </div>
+      <div class="cake-wrap" role="img" aria-label="A birthday cake with three glowing candles">
+        <div class="cake">
+          <div class="candles" aria-hidden="true">
+            <div class="candle candle-one"><span class="flame"></span></div>
+            <div class="candle candle-two"><span class="flame"></span></div>
+            <div class="candle candle-three"><span class="flame"></span></div>
+          </div>
+          <div class="cake-top"><span class="icing-drip drip-one"></span><span class="icing-drip drip-two"></span><span class="icing-drip drip-three"></span></div>
+          <div class="cake-body"><span class="cake-stripe"></span><span class="cake-stripe"></span><span class="cake-stripe"></span></div>
+          <div class="cake-plate"></div>
+        </div>
+        <span class="cake-spark cake-spark-one" aria-hidden="true">✦</span>
+        <span class="cake-spark cake-spark-two" aria-hidden="true">✧</span>
+      </div>
+      <div class="controls">
+        <button class="button button-primary" id="mic-button" type="button">🎙 Try blowing</button>
+        <button class="button button-secondary" id="tap-button" type="button">Tap to blow</button>
+        <p id="mic-status" class="status" role="status" aria-live="polite">Microphone is optional. The tap button always works.</p>
+      </div>
+      <div class="after-wish" id="after-wish" hidden>
+        <p class="eyebrow">Wish made ✨</p>
+        <h2>And now, let the fun begin.</h2>
+        <p>Your next surprise is just around the corner.</p>
+        <a class="button button-primary next-link" href="#games">Continue ↓</a>
+      </div>
+    </section>
+    <section class="games-section" id="games" aria-labelledby="games-heading">
+      <div class="games-intro">
+        <p class="eyebrow">Three little challenges</p>
+        <h2 id="games-heading">Collect the clues</h2>
+        <p>Play each game to uncover a word.</p>
+      </div>
+
+      <article class="game-card" id="word-game">
+        <div class="game-heading"><span class="game-number">01</span><div><p class="eyebrow">Word puzzle</p><h3>Find the hidden word</h3></div><span class="game-status" data-status="0">Not started</span></div>
+        <p class="game-instructions">Guess the five-letter word in six tries. Green means right letter and place; gold means it belongs somewhere else.</p>
+        <div class="word-grid" id="word-grid" role="grid" aria-label="Six row word guessing grid"></div>
+        <p class="game-feedback" id="word-feedback" role="status" aria-live="polite">Type a five-letter word to begin.</p>
+        <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+      </article>
+
+      <article class="game-card" id="map-game">
+        <div class="game-heading"><span class="game-number">02</span><div><p class="eyebrow">Maptap</p><h3>Where was this?</h3></div><span class="game-status" data-status="1">Not started</span></div>
+        <p class="game-instructions">A demo round is shown below. Pan and zoom the map, then click or tap where you think the photo was taken.</p>
+        <div class="memory-card"><div class="memory-art" aria-hidden="true"><span>✿</span><small>YOUR PHOTO HERE</small></div><div><p class="eyebrow">Memory <span id="map-round">1</span> of 3 · demo</p><h4 id="map-title">A favorite California stop</h4><p id="map-caption">Replace this demo with a personal photo and its coordinates.</p></div></div>
+        <div class="map-shell"><div class="map-toolbar"><span>Drag to pan · use + / − to zoom · click to guess</span><button type="button" class="map-control map-reset" id="map-reset-view">Reset view</button></div><div class="map-plot" id="map-plot" role="application" aria-label="Interactive map for placing your guess"></div></div>
+        <div class="game-actions map-actions"><button class="button button-primary" id="map-submit" type="button" disabled>Lock in guess</button><button class="button button-primary" id="map-next" type="button" hidden>Next memory →</button></div>
+        <div class="map-result" id="map-result" hidden aria-live="polite"><p class="map-distance" id="map-distance"></p><p class="map-correct-location" id="map-correct-location"></p><p class="map-pin-key"><span class="pin-key-dot guess-dot"></span>Your guess <span class="pin-key-dot correct-dot"></span>Correct location</p></div>
+        <p class="game-feedback" id="map-feedback" role="status" aria-live="polite">Choose a spot on the map.</p>
+      </article>
+
+      <article class="game-card" id="rarity-game">
+        <div class="game-heading"><span class="game-number">03</span><div><p class="eyebrow">One in a Krillion</p><h3>How rare is your answer?</h3></div><span class="game-status" data-status="2">Not started</span></div>
+        <p class="game-instructions">Answer each playful prompt. More unusual answers dive deeper into the ocean. These are demo prompts, ready to personalize.</p>
+        <div class="depth-display"><span class="depth-value" id="depth-total">0</span><span>meters below the surface</span><div class="depth-track"><span id="depth-bar"></span></div><span class="depth-goal">Treasure at 100 m</span></div>
+        <form id="rarity-form" class="rarity-form"><label id="rarity-label" for="rarity-answer">Prompt 1 of 3: What’s the coziest kind of day?</label><div class="answer-row"><input id="rarity-answer" autocomplete="off" maxlength="60" placeholder="Your answer" required><button class="button button-primary" type="submit">Dive in</button></div></form>
+        <p class="game-feedback" id="rarity-feedback" role="status" aria-live="polite">Every answer takes you a little deeper.</p>
+      </article>
+
+      <section class="all-clues" id="all-clues" aria-labelledby="reveal-heading" aria-live="polite" hidden>
+        <p class="eyebrow">Surprise unlocked ✨</p>
+        <h3 id="reveal-heading">Three clues. One hiding place.</h3>
+        <p class="reveal-location" aria-label="Under your bed">UNDER <span>YOUR</span> BED</p>
+        <p class="reveal-instruction">Your birthday surprise is waiting under your bed. Go take a peek!</p>
+        <div class="letter-divider" aria-hidden="true">✦</div>
+        <section class="birthday-letter" aria-labelledby="letter-heading">
+          <p class="eyebrow">A little letter for you</p>
+          <h4 id="letter-heading">Happy Birthday</h4>
+          <div id="birthday-letter-content"></div>
+          <p class="letter-signoff" id="letter-signoff"></p>
+        </section>
+      </section>
+      <button class="reset-progress" id="reset-progress" type="button">Reset all game progress</button>
+    </section>
+  </main>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  </div>
+  <script src="./game-config.js?v=map-results-2"></script>
+  <script src="./script.js?v=map-results-2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="./games.js?v=map-results-2"></script>
+</body>
+</html>
