@@ -6,26 +6,10 @@
   <meta name="theme-color" content="#fff8f1">
   <meta name="description" content="A little birthday surprise, made just for you.">
   <title>Happy Birthday!</title>
-  <script>
-    document.documentElement.dataset.birthdayEnabled = new URLSearchParams(window.location.search).get('test') === '1' ? 'true' : 'false';
-  </script>
-  <style>
-    #birthday-app { display: none; }
-    html[data-birthday-enabled="true"] #birthday-app { display: block; }
-    html[data-birthday-enabled="true"] #birthday-gate { display: none; }
-  </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=map-results-2">
+  <link rel="stylesheet" href="./style.css?v=birthday-no-flag-1">
 </head>
 <body>
-  <section class="birthday-test-gate" id="birthday-gate" aria-labelledby="gate-heading">
-    <div class="birthday-test-card">
-      <p class="eyebrow">A little surprise</p>
-      <h1 id="gate-heading">Not quite time yet</h1>
-      <p>This birthday page is currently in test mode.</p>
-    </div>
-  </section>
-  <div id="birthday-app">
   <header class="clue-tracker" aria-label="Clue tracker">
     <span class="tracker-label">Your clues</span>
     <div class="clue-slots" aria-live="polite">
@@ -129,10 +113,9 @@
     </section>
   </main>
   <canvas id="confetti" aria-hidden="true"></canvas>
-  </div>
-  <script src="./game-config.js?v=map-results-2"></script>
-  <script src="./script.js?v=map-results-2"></script>
+  <script src="./game-config.js?v=birthday-no-flag-1"></script>
+  <script src="./script.js?v=birthday-no-flag-1"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script src="./games.js?v=map-results-2"></script>
+  <script src="./games.js?v=birthday-no-flag-1"></script>
 </body>
 </html>
